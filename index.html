@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Mi Amor 💙</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+
+<style>
+body{
+    margin:0;
+    background: url("https://wallpaperaccess.com/full/6693258.jpg") no-repeat center center fixed;
+    background-size: cover;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    overflow:hidden;
+    color:white;
+    font-family: Arial, sans-serif;
+}
+
+/* INTRO NEGRA */
+.intro{
+    position:fixed;
+    width:100%;
+    height:100%;
+    background:black;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    z-index:9999;
+    font-family:'Dancing Script', cursive;
+    font-size:55px;
+    text-align:center;
+    text-shadow:0 0 20px #00e1ff, 0 0 40px #0077ff, 0 0 60px #0044ff;
+}
+
+/* PARTICULAS INICIO */
+.particula{
+    position:absolute;
+    width:12px;
+    height:12px;
+    background:#00e1ff;
+    border-radius:50%;
+    box-shadow:0 0 25px #00e1ff,0 0 50px #0077ff;
+    animation: flotar 6s linear forwards;
+}
+@keyframes flotar{
+    from{ transform: translateY(100vh); opacity:0; }
+    20%{ opacity:1; }
+    to{ transform: translateY(-10vh); opacity:0; }
+}
+
+/* MARCO */
+.marco{
+    background: rgba(10,20,40,0.7);
+    padding:35px;
+    border-radius:25px;
+    text-align:center;
+    backdrop-filter: blur(10px);
+    box-shadow:0 0 40px rgba(0,140,255,0.4);
+}
+
+.pregunta{
+    font-family:'Dancing Script', cursive;
+    font-size:42px;
+    text-shadow:0 0 15px #00c3ff,0 0 35px #0077ff;
+}
+
+/* SNOOPY */
+#snoopyVideo{
+    width:200px;
+    border-radius:15px;
+    margin-bottom:15px;
+    box-shadow:0 0 20px #00c3ff,0 0 40px #0077ff;
+}
+
+button{
+    width:160px;
+    height:70px;
+    margin:10px;
+    border:none;
+    border-radius:15px;
+    font-size:22px;
+    font-weight:bold;
+    color:white;
+    cursor:pointer;
+}
+
+#si{ background:linear-gradient(135deg,#00c3ff,#0066ff); }
+#no{ background:linear-gradient(135deg,#ff4d4d,#990000); }
+
+#abrirMensaje{
+    background:linear-gradient(135deg,#00e1ff,#0044ff);
+    box-shadow:0 0 15px #00e1ff,0 0 30px #0077ff;
+    font-size:24px;
+    width:200px;
+    margin:20px auto 0 auto;
+    display:block;
+}
+
+/* ANIMACION SUAVE YES */
+.fadeOut{
+    animation: desvanecerSuave 0.8s ease forwards;
+}
+
+@keyframes desvanecerSuave{
+    from{
+        opacity:1;
+        transform:scale(1);
+    }
+    to{
+        opacity:0;
+        transform:scale(0.95);
+    }
+}
+
+/* FINAL */
+.final{
+    position:absolute;
+    text-align:center;
+    max-width:800px;
+    padding:20px;
+    display:none;
+    font-family:'Dancing Script', cursive;
+}
+
+#nombre{
+    font-size:60px;
+    opacity:0;
+    transition:2s ease;
+    text-shadow:0 0 15px #00c3ff,0 0 35px #0077ff;
+}
+
+.final p{
+    font-size:28px;
+    min-height:150px;
+    white-space:pre-line;
+    transition:1s ease;
+    text-shadow:0 0 10px #00c3ff,0 0 25px #0077ff;
+}
+
+/* PANTALLA NEGRA FINAL */
+.negro{
+    position:fixed;
+    background:black;
+    width:100%;
+    height:100%;
+    display:none;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    font-family:'Dancing Script', cursive;
+    font-size:55px;
+    text-shadow:0 0 20px #00e1ff,0 0 40px #0077ff;
+    overflow:hidden;
+}
+
+.corazonFinal{
+    position:absolute;
+    color:#00e1ff;
+    animation: caerFinal 6s linear forwards;
+    text-shadow:0 0 20px #00e1ff,0 0 40px #0077ff;
+}
+@keyframes caerFinal{
+    from{ transform: translateY(-10vh); opacity:0; }
+    20%{ opacity:1; }
+    to{ transform: translateY(110vh); opacity:0; }
+}
+</style>
+</head>
+<body>
+
+<div class="intro" id="intro">
+    Quiero hacerte una pregunta...
+</div>
+
+<audio id="musica" loop>
+    <source src="cancion.mp3" type="audio/mpeg">
+</audio>
+
+<div class="marco" id="pantallaInicial" style="display:none;">
+    <video autoplay loop muted playsinline id="snoopyVideo">
+        <source src="https://64.media.tumblr.com/3ad4e5a56b5a5a0647e1befd9366b080/f1f8d760a9b08064-66/s250x400/8f5fb376ebdd38eb057bafcdaea0f67be8b90260.mp4" type="video/mp4">
+    </video>
+
+    <h1 class="pregunta">¿Quieres ser mi San Valentín?</h1>
+
+    <button id="si" onclick="aceptar()">YES</button>
+    <button id="no" onclick="desvanecerNo()">NO</button>
+</div>
+
+<div class="final" id="pantallaFinal">
+    <h1 id="nombre"></h1>
+    <p id="textoFinal"></p>
+    <button id="abrirMensaje" onclick="abrirMensaje()" style="display:none;">
+        Abrir mensaje 💙
+    </button>
+</div>
+
+<div class="negro" id="pantallaNegra">
+    Gracias por existir 💙
+</div>
+
+<script>
+const musica = document.getElementById("musica");
+musica.volume = 0.4;
+
+document.addEventListener("click", () => {
+    musica.play();
+}, { once: true });
+
+/* INTRO 6 SEGUNDOS */
+setTimeout(()=>{
+    document.getElementById("intro").style.display="none";
+    document.getElementById("pantallaInicial").style.display="block";
+    particulasInicio();
+},6000);
+
+/* PARTICULAS INICIO */
+function particulasInicio(){
+    const intervalo = setInterval(()=>{
+        const p = document.createElement("div");
+        p.classList.add("particula");
+        p.style.left = Math.random()*100 + "vw";
+        document.body.appendChild(p);
+        setTimeout(()=>p.remove(),6000);
+    },100);
+
+    setTimeout(()=>clearInterval(intervalo),5000);
+}
+
+/* EFECTO NO */
+let clicksNo = 0;
+function desvanecerNo(){
+    const botonNo = document.getElementById("no");
+    clicksNo++;
+    botonNo.style.opacity = 1 - (clicksNo / 6);
+
+    if(clicksNo >= 6){
+        setTimeout(()=>{
+            botonNo.style.opacity = 1;
+            clicksNo = 0;
+        },600);
+    }
+}
+
+/* YES CON ANIMACION */
+function aceptar(){
+    const inicial = document.getElementById("pantallaInicial");
+    inicial.classList.add("fadeOut");
+
+    setTimeout(()=>{
+        inicial.style.display="none";
+        document.getElementById("pantallaFinal").style.display="block";
+        document.getElementById("abrirMensaje").style.display="block";
+    },800);
+}
+
+function abrirMensaje(){
+    document.getElementById("abrirMensaje").style.display="none";
+
+    const nombre = document.getElementById("nombre");
+    nombre.innerHTML="Nicole 💙 Alan";
+    nombre.style.opacity=1;
+
+    escribirTexto();
+}
+
+const mensaje = `Gracias por aceptar ser mi San Valentín mi amor: 
+
+Quiero recordarte que te amo mucho y que eres lo más especial y preciado que tengo, de verdad que te agradezco que me dieras la oportunidad de amarte y créeme que lo haré con todo mi corazón. Me esforzaré cada día más y más para hacerte feliz y que te sientas amada siempre. 
+
+I love uuuuu trampositaaa!!`;
+
+function escribirTexto(){
+    const elemento = document.getElementById("textoFinal");
+    let i = 0;
+    let activado = false;
+
+    function escribir(){
+        if(i < mensaje.length){
+
+            if(!activado && mensaje.substring(i, i+27) === "I love uuuuu trampositaaa!!"){
+                activado = true;
+                efectoClimax();
+            }
+
+            elemento.innerHTML += mensaje.charAt(i);
+            i++;
+            setTimeout(escribir,35);
+
+        }else{
+            setTimeout(()=>{
+                document.getElementById("pantallaFinal").style.display="none";
+                const negra = document.getElementById("pantallaNegra");
+                negra.style.display="flex";
+                corazonesFinales();
+            },5000);
+        }
+    }
+    escribir();
+}
+
+function efectoClimax(){
+    const texto = document.getElementById("textoFinal");
+    let volumen = musica.volume;
+    let intensidad = 10;
+
+    const intervalo = setInterval(()=>{
+        if(volumen < 1){
+            volumen += 0.08;
+            musica.volume = volumen;
+            intensidad += 5;
+            texto.style.textShadow = `
+                0 0 ${intensidad}px #00e1ff,
+                0 0 ${intensidad*2}px #00aaff,
+                0 0 ${intensidad*3}px #0077ff
+            `;
+        }else{
+            clearInterval(intervalo);
+        }
+    },150);
+}
+
+function corazonesFinales(){
+    setInterval(()=>{
+        const heart = document.createElement("div");
+        heart.classList.add("corazonFinal");
+        heart.innerHTML="💙";
+        heart.style.left=Math.random()*100+"vw";
+        heart.style.fontSize=(20+Math.random()*25)+"px";
+        document.getElementById("pantallaNegra").appendChild(heart);
+        setTimeout(()=>heart.remove(),6000);
+    },300);
+}
+</script>
+
+</body>
+</html>
